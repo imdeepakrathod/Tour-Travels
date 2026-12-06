@@ -35,7 +35,7 @@ export function LeadForm() {
       values.message ? `Message: ${values.message}` : ''
     ]
       .filter(Boolean)
-      .join('%0A');
+      .join('\n');
 
     window.open(`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(details)}`, '_blank', 'noopener,noreferrer');
   };

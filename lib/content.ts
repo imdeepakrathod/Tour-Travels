@@ -3,6 +3,7 @@ export const site = {
   tagline: 'Travel company · Transport service',
   phone: '+91 94072 61018',
   whatsapp: '919407261018',
+  address: 'Indore, MP',
   hours: 'Open 24 hours',
   description:
     'Comfort-first tour, taxi, and travel services for families, business travelers, airport transfers, and outstation trips across India.'
@@ -60,7 +61,7 @@ export const fleet = [
     name: 'Maruti Swift Dzire',
     seats: '4 Seater',
     price: 'From ₹12/km',
-    image: '/vehicles/Maruti Swift Dzire.jpg',
+    image: '/vehicles/maruti-swift-dzire.jpg',
     description: 'Popular all-rounder for family trips and chauffeur-driven rides.'
   },
   {

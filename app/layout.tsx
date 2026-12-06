@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   },
   description: site.description,
   keywords: ['tour and travels', 'cab booking', 'airport transfer', 'outstation cab', 'travel company'],
-  metadataBase: new URL('https://avdrivetravels.example')
+  metadataBase: new URL('https://av-drivetravels.netlify.app')
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
