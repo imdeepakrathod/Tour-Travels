@@ -33,7 +33,7 @@ export default function HomePage() {
                 </Link>
               </div>
 
-              <div className="mt-10 grid gap-4 sm:grid-cols-4">
+              <div className="mt-10 grid gap-4 sm:grid-cols-3">
                 {stats.map((stat) => (
                   <div key={stat.label} className="rounded-3xl border border-white/10 bg-white/10 p-4 backdrop-blur-sm">
                     <p className="font-display text-2xl font-semibold">{stat.value}</p>
