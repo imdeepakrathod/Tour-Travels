@@ -8,10 +8,11 @@ import { benefits, faqs, fleet, packages, services, site, stats, testimonials } 
 export default function HomePage() {
   return (
     <main>
-      <section className="section-shell py-10 sm:py-14 lg:py-20">
-        <div className="grid gap-10 overflow-hidden rounded-[2rem] border border-white/10 bg-hero-radial p-6 text-white shadow-2xl shadow-brand-950/30 lg:grid-cols-[1.15fr_0.85fr] lg:p-10">
-          <AnimatedReveal>
-            <div className="max-w-2xl">
+      <section className="bg-slate-950 bg-[radial-gradient(circle_at_top,rgba(58,163,255,0.18),transparent_32%),radial-gradient(circle_at_85%_0%,rgba(255,159,42,0.16),transparent_28%)]">
+        <div className="section-shell py-10 sm:py-14 lg:py-20">
+          <div className="grid gap-10 overflow-hidden rounded-[2rem] border border-white/10 bg-[#0b1425]/80 bg-hero-radial p-6 text-white shadow-2xl shadow-brand-950/30 lg:grid-cols-[1.15fr_0.85fr] lg:p-10">
+            <AnimatedReveal immediate>
+              <div className="max-w-2xl">
               <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-semibold text-white/90">
                 <Sparkles size={16} />
                 {site.tagline}
@@ -42,22 +43,24 @@ export default function HomePage() {
                 ))}
               </div>
             </div>
-          </AnimatedReveal>
+            </AnimatedReveal>
 
-          <AnimatedReveal>
-            <div className="rounded-[2rem] border border-white/10 bg-slate-950/40 p-5 shadow-2xl backdrop-blur-xl sm:p-6">
-              <p className="text-sm font-semibold uppercase tracking-[0.25em] text-slate-300">Fast enquiry</p>
-              <h2 className="mt-2 font-display text-2xl font-semibold text-white">Request a callback or WhatsApp quote</h2>
-              <p className="mt-3 text-sm leading-6 text-slate-300">Share your route, date, and vehicle preference. We will get back with a trip-ready plan.</p>
-              <div className="mt-6">
-                <LeadForm />
+            <AnimatedReveal immediate>
+              <div className="rounded-[2rem] border border-white/10 bg-slate-950/40 p-5 shadow-2xl backdrop-blur-xl sm:p-6">
+                <p className="text-sm font-semibold uppercase tracking-[0.25em] text-slate-300">Fast enquiry</p>
+                <h2 className="mt-2 font-display text-2xl font-semibold text-white">Request a callback or WhatsApp quote</h2>
+                <p className="mt-3 text-sm leading-6 text-slate-300">Share your route, date, and vehicle preference. We will get back with a trip-ready plan.</p>
+                <div className="mt-6">
+                  <LeadForm />
+                </div>
               </div>
-            </div>
-          </AnimatedReveal>
+            </AnimatedReveal>
+          </div>
         </div>
       </section>
 
-      <section className="section-shell section-spacing bg-slate-50 text-slate-900">
+      <section className="bg-slate-50 text-slate-900">
+        <div className="section-shell section-spacing">
         <AnimatedReveal>
           <SectionHeading
             eyebrow="Services"
@@ -76,9 +79,11 @@ export default function HomePage() {
             </AnimatedReveal>
           ))}
         </div>
+        </div>
       </section>
 
-      <section className="section-shell section-spacing bg-white text-slate-900">
+      <section className="bg-white text-slate-900">
+        <div className="section-shell section-spacing">
         <AnimatedReveal>
           <SectionHeading
             eyebrow="Fleet"
@@ -115,9 +120,11 @@ export default function HomePage() {
             <ArrowRight size={16} />
           </Link>
         </div>
+        </div>
       </section>
 
-      <section className="section-shell section-spacing bg-slate-50 text-slate-900">
+      <section className="bg-slate-50 text-slate-900">
+        <div className="section-shell section-spacing">
         <AnimatedReveal>
           <SectionHeading
             eyebrow="Packages"
@@ -141,9 +148,11 @@ export default function HomePage() {
             </AnimatedReveal>
           ))}
         </div>
+        </div>
       </section>
 
-      <section className="section-shell section-spacing bg-white text-slate-900">
+      <section className="bg-white text-slate-900">
+        <div className="section-shell section-spacing">
         <AnimatedReveal>
           <SectionHeading
             eyebrow="Why choose us"
@@ -182,9 +191,11 @@ export default function HomePage() {
             </div>
           </AnimatedReveal>
         </div>
+        </div>
       </section>
 
-      <section className="section-shell section-spacing bg-slate-50 text-slate-900">
+      <section className="bg-slate-50 text-slate-900">
+        <div className="section-shell section-spacing">
         <AnimatedReveal>
           <SectionHeading
             eyebrow="FAQ"
@@ -203,6 +214,7 @@ export default function HomePage() {
               </details>
             </AnimatedReveal>
           ))}
+        </div>
         </div>
       </section>
 
