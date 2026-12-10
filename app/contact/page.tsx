@@ -13,9 +13,9 @@ export default function ContactPage() {
   return (
     <main className="bg-slate-50 text-slate-900">
       <PageHero
-        eyebrow="Contact"
-        title="A simple contact page that turns visitors into enquiries."
-        description="The form opens WhatsApp with the enquiry details, which is a practical choice for a frontend-only travel website."
+        eyebrow="Contact & Booking"
+        title="Plan your ride or request an instant WhatsApp quote."
+        description="Call directly or share your pickup city, travel date, and preferred vehicle — our Indore dispatch desk is available 24/7."
       />
 
       <section className="section-shell section-spacing">
@@ -23,9 +23,9 @@ export default function ContactPage() {
           <AnimatedReveal>
             <div className="card p-6 sm:p-8">
               <SectionHeading
-                eyebrow="Quick contact"
-                title="Call, message, or submit the booking form"
-                description="Use whichever contact path is easiest on mobile."
+                eyebrow="Quick Contact"
+                title="Reach our 24/7 booking desk"
+                description="Call directly, start a WhatsApp chat, or submit your trip details below."
               />
               <div className="mt-6 grid gap-4 text-sm text-slate-600">
                 <a href={`tel:${site.phone.replace(/\s+/g, '')}`} className="flex items-center gap-3 rounded-2xl bg-slate-50 p-4 font-semibold text-slate-900 transition hover:bg-slate-100">

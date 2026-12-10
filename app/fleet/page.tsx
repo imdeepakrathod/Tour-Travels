@@ -1,7 +1,7 @@
 import { AnimatedReveal } from '../../components/animated-reveal';
 import { PageHero } from '../../components/page-hero';
 import { SectionHeading } from '../../components/section-heading';
-import { fleet } from '../../lib/content';
+import { fleet, fleetRateNote } from '../../lib/content';
 
 export const metadata = {
   title: 'Fleet'
@@ -11,17 +11,17 @@ export default function FleetPage() {
   return (
     <main className="bg-slate-50 text-slate-900">
       <PageHero
-        eyebrow="Fleet"
-        title="Vehicle cards that are easy to compare on mobile and desktop."
-        description="Show the fleet in a structured grid with seating, pricing, and booking readiness so customers can pick the right vehicle fast."
+        eyebrow="Our Fleet"
+        title="Pick the ideal car for city rides, family trips, or highway tours."
+        description="Every vehicle is regularly serviced, air-conditioned, and driven by an experienced chauffeur for smooth local and outstation journeys."
       />
 
       <section className="section-shell section-spacing">
         <AnimatedReveal>
           <SectionHeading
-            eyebrow="Available vehicles"
-            title="A clean presentation for your cars and travelers"
-            description="You can replace the sample images with your own vehicle photos later without changing the page structure."
+            eyebrow="Available Vehicles"
+            title="Hatchbacks, sedans, and spacious MPVs"
+            description={fleetRateNote}
           />
         </AnimatedReveal>
         <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
@@ -33,7 +33,9 @@ export default function FleetPage() {
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <h3 className="font-display text-xl font-semibold text-slate-950">{vehicle.name}</h3>
-                      <p className="mt-1 text-sm text-slate-500">{vehicle.seats}</p>
+                      <p className="mt-1 text-sm text-slate-500">
+                        {vehicle.category} · {vehicle.seats} · {vehicle.luggage} · {vehicle.ac}
+                      </p>
                     </div>
                     <span className="rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700">{vehicle.price}</span>
                   </div>

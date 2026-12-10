@@ -1,158 +1,235 @@
+export type ServiceIconKey = 'plane' | 'clock' | 'route' | 'compass' | 'briefcase' | 'heart';
+
+export type FleetCategory = 'Hatchback' | 'Sedan' | 'MPV';
+
 export const site = {
   name: 'Av Drive Travels India Limited',
-  tagline: 'Travel company · Transport service',
+  tagline: 'Tour, Taxi & Travel Services · Indore, MP',
   phone: '+91 94072 61018',
   whatsapp: '919407261018',
   address: 'Indore, MP',
   hours: 'Open 24 hours',
   description:
-    'Comfort-first tour, taxi, and travel services for families, business travelers, airport transfers, and outstation trips across India.'
+    'Chauffeur-driven cabs, airport transfers, outstation rides, and custom tour packages from Indore across India — reliable, comfortable, and available 24/7.'
 };
 
+export const fleetRateNote =
+  'Base outstation per-km rates shown. Minimum daily km, driver allowance, toll, parking, and state taxes apply as per route.';
+
 export const stats = [
-  { value: '24/7', label: 'Booking support' },
-  { value: '100%', label: 'Trip focused service' },
-  { value: 'Pan India', label: 'Travel coverage' }
+  { value: '24/7', label: 'Booking & dispatch' },
+  { value: '100%', label: 'Chauffeur-driven' },
+  { value: 'Pan India', label: 'Indore & beyond' }
 ];
 
-export const services = [
+export const services: Array<{
+  title: string;
+  badge: string;
+  icon: ServiceIconKey;
+  description: string;
+}> = [
   {
     title: 'Airport transfers',
-    description: 'On-time pickups and drops with flight-tracking support and clean cabs.'
+    badge: 'Flight tracking',
+    icon: 'plane',
+    description: 'Punctual airport pickups and drops with flight-schedule coordination and clean AC cabs.'
   },
   {
     title: 'Local rentals',
-    description: 'Hourly and full-day city travel for shopping, meetings, events, and errands.'
+    badge: 'Flexible hours',
+    icon: 'clock',
+    description: 'Hourly and full-day city travel for shopping, meetings, hospital visits, and family errands.'
   },
   {
     title: 'Outstation cabs',
-    description: 'Point-to-point interstate and long-distance rides with experienced drivers.'
+    badge: 'One-way & round trip',
+    icon: 'route',
+    description: 'Comfortable interstate and highway rides with experienced, route-familiar chauffeurs.'
   },
   {
     title: 'Tour packages',
-    description: 'Curated leisure and family tour itineraries with clear pricing and planning help.'
+    badge: 'Custom itineraries',
+    icon: 'compass',
+    description: 'Curated weekend, heritage, and pilgrimage tours tailored to your group size and dates.'
   },
   {
     title: 'Corporate travel',
-    description: 'Reliable fleet options for executives, teams, guest travel, and events.'
+    badge: 'Priority dispatch',
+    icon: 'briefcase',
+    description: 'Dependable executive sedans and MPVs for client pickups, conferences, and office movement.'
   },
   {
     title: 'Wedding transport',
-    description: 'Guest pickups, bridal cars, and event shuttle coordination for special days.'
+    badge: 'Event shuttles',
+    icon: 'heart',
+    description: 'Coordinated guest pickups, family vehicles, and multi-car movement for wedding venues.'
   }
 ];
 
-export const fleet = [
+export const fleet: Array<{
+  name: string;
+  category: FleetCategory;
+  seats: string;
+  luggage: string;
+  ac: string;
+  price: string;
+  image: string;
+  description: string;
+}> = [
   {
     name: 'Honda Amaze',
+    category: 'Sedan',
     seats: '4 Seater',
+    luggage: '3 Bags',
+    ac: 'AC Cabin',
     price: 'From ₹14/km',
     image: '/vehicles/honda-amaze.jpg',
-    description: 'Comfortable sedan for city rides, airport trips, and business travel.'
+    description: 'Refined compact sedan ideal for airport transfers, city rides, and executive travel.'
   },
   {
     name: 'Maruti Wagon R',
+    category: 'Hatchback',
     seats: '4 Seater',
+    luggage: '2 Bags',
+    ac: 'AC Cabin',
     price: 'From ₹12/km',
     image: '/vehicles/wagonR.jpg',
-    description: 'Practical hatchback for daily transfers and short-distance travel.'
+    description: 'Practical, budget-friendly hatchback for daily city commutes and short intercity drops.'
   },
   {
     name: 'Maruti Swift Dzire',
+    category: 'Sedan',
     seats: '4 Seater',
+    luggage: '3 Bags',
+    ac: 'AC Cabin',
     price: 'From ₹12/km',
     image: '/vehicles/maruti-swift-dzire.jpg',
-    description: 'Popular all-rounder for family trips and chauffeur-driven rides.'
+    description: 'Trusted all-rounder sedan for family trips, business visits, and comfortable highway runs.'
   },
   {
     name: 'Maruti Ertiga',
+    category: 'MPV',
     seats: '6-7 Seater',
+    luggage: '4-5 Bags',
+    ac: 'Dual AC',
     price: 'From ₹13/km',
     image: '/vehicles/marutisuzuki-ertiga.jpg',
-    description: 'Spacious MPV for groups, luggage, and comfortable highway journeys.'
+    description: 'Spacious family MPV with flexible seating and generous boot room for outstation journeys.'
   },
   {
     name: 'Innova Crysta & Hycross',
+    category: 'MPV',
     seats: '6-7 Seater',
+    luggage: '5-6 Bags',
+    ac: 'Dual AC',
     price: 'From ₹18/km',
     image: '/vehicles/Toyota-Innova-Crysta.jpg',
-    description: 'Premium travel choice for long tours, VIP transfers, and group comfort.'
+    description: 'Premium long-distance MPV built for multi-day tours, VIP transfers, and group comfort.'
   },
   {
     name: 'Hyundai Aura',
+    category: 'Sedan',
     seats: '4 Seater',
+    luggage: '3 Bags',
+    ac: 'AC Cabin',
     price: 'From ₹12/km',
     image: '/vehicles/hyundai_aura.jpg',
-    description: 'Smart sedan with a refined ride for city, airport, and intercity travel.'
+    description: 'Smooth, quiet sedan well suited for airport pickups, city schedules, and highway travel.'
   }
 ];
 
-export const packages = [
+export const packages: Array<{
+  title: string;
+  duration: string;
+  price: string;
+  recommendedVehicle: string;
+  details: string;
+  highlights: string[];
+}> = [
   {
-    title: 'Weekend hill escape',
+    title: 'Weekend hill & heritage escape',
     duration: '2 Days · 1 Night',
-    price: 'Custom pricing',
-    details: 'Ideal for short leisure breaks, scenic drives, and family getaways.'
+    price: 'Custom quote',
+    recommendedVehicle: 'Swift Dzire / Ertiga',
+    details: 'Ideal for refreshing short getaways from Indore to Mandu, Maheshwar, Pachmarhi, or nearby hill retreats.',
+    highlights: ['Doorstep pickup & drop', 'Hill-experienced chauffeur', 'Flexible sightseeing stops']
   },
   {
     title: 'Golden triangle tour',
     duration: '5 Days · 4 Nights',
-    price: 'Custom pricing',
-    details: 'Delhi, Agra, Jaipur route with flexible hotel and car planning.'
+    price: 'Custom quote',
+    recommendedVehicle: 'Honda Amaze / Innova Crysta',
+    details: 'Explore Delhi, Agra, and Jaipur in a private AC cab with comfortable intercity transfers and local sightseeing.',
+    highlights: ['Dedicated AC vehicle', 'Intercity & monument transfers', 'Custom pace & hotel drops']
   },
   {
-    title: 'Temple and pilgrimage circuit',
-    duration: '3-7 Days',
-    price: 'Custom pricing',
-    details: 'Designed for spiritual travel with comfortable stops and local support.'
+    title: 'Jyotirlinga & pilgrimage circuit',
+    duration: '3–7 Days',
+    price: 'Custom quote',
+    recommendedVehicle: 'Maruti Ertiga / Innova Crysta',
+    details: 'Peaceful spiritual journeys covering Ujjain Mahakaleshwar, Omkareshwar, and regional temple circuits.',
+    highlights: ['Early-morning darshan pickups', 'Senior-friendly travel pace', 'Spacious family seating']
   },
   {
-    title: 'Business city transfer bundle',
+    title: 'Corporate & business travel bundle',
     duration: 'Hourly / Daily',
-    price: 'Custom pricing',
-    details: 'For meetings, conferences, site visits, and recurring office travel.'
+    price: 'Custom quote',
+    recommendedVehicle: 'Honda Amaze / Innova Hycross',
+    details: 'Streamlined city and outstation cab support for client visits, conferences, site inspections, and office teams.',
+    highlights: ['On-time executive pickups', 'Multi-stop daily availability', 'Quick WhatsApp coordination']
   }
 ];
 
 export const benefits = [
-  'Clean and well-maintained fleet',
-  'Experienced drivers with route knowledge',
-  'Transparent, trip-first pricing',
-  'Flexible booking for one-way and round trips',
-  'Fast response through call and WhatsApp'
+  'Sanitized, regularly serviced AC fleet',
+  'Verified drivers with strong highway and city route knowledge',
+  'Clear per-km and package quotes shared upfront before dispatch',
+  'Flexible one-way drops, round trips, and multi-day itineraries',
+  '24/7 booking desk via phone call and instant WhatsApp support'
 ];
 
 export const testimonials = [
   {
-    quote: 'Their airport pickup was on time and the cab was spotless. Smooth experience from booking to drop.',
-    name: 'Family traveler'
+    quote: 'Their early-morning airport pickup in Indore was right on time and the cab was spotless from start to finish.',
+    name: 'Verified Family Traveler',
+    trip: 'Airport Transfer · Swift Dzire'
   },
   {
-    quote: 'We booked an Innova for a long tour and the driver handled the route perfectly.',
-    name: 'Group trip organizer'
+    quote: 'We booked an Innova for a five-day family and temple tour. The driver knew every route and kept the ride smooth.',
+    name: 'Group Tour Organizer',
+    trip: 'Ujjain–Omkareshwar Tour · Innova Crysta'
   },
   {
-    quote: 'The pricing was clear and the team responded quickly on WhatsApp.',
-    name: 'Corporate guest'
+    quote: 'Clear rates shared upfront on WhatsApp with zero confusion. Booking for our visiting office guests was effortless.',
+    name: 'Corporate Travel Coordinator',
+    trip: 'Business City Rental · Honda Amaze'
   }
 ];
 
 export const faqs = [
   {
-    question: 'How do I book a cab or package?',
-    answer: 'Use the enquiry form, call the number on the site, or send a WhatsApp message with your travel details.'
+    question: 'How do I book a cab or tour package?',
+    answer: 'Fill out the enquiry form on this site, call us directly, or message on WhatsApp with your pickup city, travel date, and passenger count for a quick quote.'
   },
   {
-    question: 'Do you provide outstation and one-way trips?',
-    answer: 'Yes. We handle local, outstation, airport transfer, and one-way travel requests.'
+    question: 'Do you provide one-way drops, round trips, and airport transfers?',
+    answer: 'Yes. We operate 24/7 for Indore and Pan-India airport transfers, local hourly rentals, one-way intercity drops, and multi-day outstation round trips.'
   },
   {
-    question: 'Can I request a specific vehicle?',
-    answer: 'Yes. Vehicle selection depends on availability, route, luggage, and group size.'
+    question: 'How is outstation cab fare calculated?',
+    answer: 'Outstation trips are billed on the vehicle per-km rate with standard minimum daily km, driver allowance, toll, parking, and state entry taxes shared clearly before confirmation.'
   },
   {
-    question: 'Do you handle group and event transport?',
-    answer: 'Yes. We can coordinate guest shuttles, wedding transport, and business travel plans.'
+    question: 'Can I request a specific car model for my trip?',
+    answer: 'Yes. You can choose from hatchbacks, sedans, or 6–7 seater MPVs like Ertiga and Innova Crysta based on your group size, luggage, and route.'
+  },
+  {
+    question: 'Are early-morning or late-night pickups available?',
+    answer: 'Yes. Our booking and dispatch desk runs 24 hours a day to support late-night flight arrivals and early-morning departures.'
+  },
+  {
+    question: 'Can I reschedule or modify my booking plan?',
+    answer: 'Yes. Simply call or message our WhatsApp desk ahead of your scheduled pickup time and our team will help adjust your vehicle or itinerary.'
   }
 ];
 
