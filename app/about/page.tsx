@@ -12,27 +12,27 @@ export default function AboutPage() {
   return (
     <main className="bg-slate-50 text-slate-900">
       <PageHero
-        eyebrow="About us"
-        title="Built for travel customers who want clarity, speed, and trust."
-        description="This page tells the business story, service promise, and the practical reasons people choose the company when booking local and outstation travel."
+        eyebrow="About Us"
+        title="Reliable cab and tour services based in Indore, serving across India."
+        description="From airport drops and city rides to family pilgrimages and corporate movement, we deliver clean vehicles and courteous chauffeurs every kilometre."
       />
 
       <section className="section-shell section-spacing">
         <AnimatedReveal>
           <SectionHeading
-            eyebrow="Our story"
+            eyebrow="Who We Are"
             title={site.name}
-            description="A frontend-first website should still feel like a proper travel brand. We use strong typography, a premium color palette, and focused calls to action so visitors quickly understand what the company does."
+            description="Operating from Indore (MP), we specialize in punctual chauffeur-driven rentals, outstation cabs, and curated travel across India."
           />
         </AnimatedReveal>
         <div className="mt-10 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
           <AnimatedReveal>
             <div className="card p-6 leading-7 text-slate-600">
               <p>
-                The business offers city rides, airport transfers, outstation cabs, tour packages, and event transport across India. The website keeps these services visible from the first screen so people can move from browsing to enquiry without confusion.
+                Whether you need an early-morning airport pickup, a weekend family escape, or coordinated wedding and corporate transport, our team keeps booking straightforward through direct phone and WhatsApp support.
               </p>
               <p className="mt-4">
-                The layout is also easy to expand later if you want to add online booking, payments, trip tracking, or a customer dashboard.
+                We focus on well-maintained AC vehicles, route-experienced drivers, and clear per-km or package quotes shared upfront so every journey stays stress-free.
               </p>
             </div>
           </AnimatedReveal>
