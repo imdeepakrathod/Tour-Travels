@@ -1,9 +1,44 @@
 import Link from 'next/link';
-import { ArrowRight, CheckCircle2, ShieldCheck, Sparkles } from 'lucide-react';
+import {
+  ArrowRight,
+  Briefcase,
+  CheckCircle2,
+  ChevronDown,
+  Clock3,
+  Compass,
+  HeartHandshake,
+  Plane,
+  Route,
+  ShieldCheck,
+  Sparkles,
+  type LucideIcon
+} from 'lucide-react';
 import { AnimatedReveal } from '../components/animated-reveal';
+import { FleetCard } from '../components/fleet-card';
 import { LeadForm } from '../components/lead-form';
+import { PackageCard } from '../components/package-card';
 import { SectionHeading } from '../components/section-heading';
-import { benefits, faqs, fleet, fleetRateNote, packages, services, site, stats, testimonials } from '../lib/content';
+import {
+  benefits,
+  faqs,
+  fleet,
+  fleetRateNote,
+  packages,
+  services,
+  site,
+  stats,
+  testimonials,
+  type ServiceIconKey
+} from '../lib/content';
+
+const serviceIcons: Record<ServiceIconKey, LucideIcon> = {
+  plane: Plane,
+  clock: Clock3,
+  route: Route,
+  compass: Compass,
+  briefcase: Briefcase,
+  heart: HeartHandshake
+};
 
 export default function HomePage() {
   return (
@@ -69,15 +104,27 @@ export default function HomePage() {
           />
         </AnimatedReveal>
         <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {services.map((service) => (
-            <AnimatedReveal key={service.title}>
-              <article className="card h-full p-6 transition hover:-translate-y-1 hover:shadow-[0_24px_60px_rgba(15,23,42,0.12)]">
-                <p className="text-sm font-semibold uppercase tracking-[0.2em] text-brand-600">{service.badge}</p>
-                <h3 className="mt-3 font-display text-xl font-semibold text-slate-950">{service.title}</h3>
-                <p className="mt-3 text-sm leading-7 text-slate-600">{service.description}</p>
-              </article>
-            </AnimatedReveal>
-          ))}
+          {services.map((service) => {
+            const Icon = serviceIcons[service.icon];
+            return (
+              <AnimatedReveal key={service.title}>
+                <article className="card flex h-full flex-col justify-between gap-4 p-6 transition hover:-translate-y-1 hover:shadow-[0_24px_60px_rgba(15,23,42,0.12)]">
+                  <div>
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-50 text-brand-600 ring-1 ring-brand-100">
+                        <Icon size={20} />
+                      </span>
+                      <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
+                        {service.badge}
+                      </span>
+                    </div>
+                    <h3 className="mt-5 font-display text-xl font-semibold text-slate-950">{service.title}</h3>
+                    <p className="mt-2.5 text-sm leading-7 text-slate-600">{service.description}</p>
+                  </div>
+                </article>
+              </AnimatedReveal>
+            );
+          })}
         </div>
         </div>
       </section>
@@ -94,25 +141,7 @@ export default function HomePage() {
         <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {fleet.slice(0, 6).map((vehicle) => (
             <AnimatedReveal key={vehicle.name}>
-              <article className="card overflow-hidden">
-                <img src={vehicle.image} alt={vehicle.name} className="h-56 w-full object-cover" />
-                <div className="space-y-4 p-5">
-                  <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <h3 className="font-display text-xl font-semibold text-slate-950">{vehicle.name}</h3>
-                      <p className="mt-1 text-sm text-slate-500">
-                        {vehicle.category} · {vehicle.seats} · {vehicle.luggage}
-                      </p>
-                    </div>
-                    <span className="rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700">{vehicle.price}</span>
-                  </div>
-                  <p className="text-sm leading-6 text-slate-600">{vehicle.description}</p>
-                  <div className="flex items-center gap-2 text-sm font-semibold text-brand-700">
-                    <CheckCircle2 size={16} />
-                    {vehicle.ac} · Available 24/7
-                  </div>
-                </div>
-              </article>
+              <FleetCard vehicle={vehicle} />
             </AnimatedReveal>
           ))}
         </div>
@@ -138,18 +167,7 @@ export default function HomePage() {
         <div className="mt-12 grid gap-5 lg:grid-cols-2">
           {packages.map((item) => (
             <AnimatedReveal key={item.title}>
-              <article className="card p-6">
-                <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div>
-                    <h3 className="font-display text-2xl font-semibold text-slate-950">{item.title}</h3>
-                    <p className="mt-1 text-sm text-slate-500">
-                      {item.duration} · {item.recommendedVehicle}
-                    </p>
-                  </div>
-                  <span className="rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700">{item.price}</span>
-                </div>
-                <p className="mt-4 text-sm leading-7 text-slate-600">{item.details}</p>
-              </article>
+              <PackageCard item={item} />
             </AnimatedReveal>
           ))}
         </div>
@@ -214,9 +232,13 @@ export default function HomePage() {
         <div className="mt-12 grid gap-4 lg:grid-cols-2">
           {faqs.map((item) => (
             <AnimatedReveal key={item.question}>
-              <details className="card group p-6 open:shadow-glow">
-                <summary className="cursor-pointer list-none font-display text-lg font-semibold text-slate-950">
-                  {item.question}
+              <details className="card group p-6 transition open:border-brand-200 open:shadow-glow">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-lg font-semibold text-slate-950 [&::-webkit-details-marker]:hidden">
+                  <span>{item.question}</span>
+                  <ChevronDown
+                    size={18}
+                    className="shrink-0 text-slate-400 transition-transform duration-200 group-open:rotate-180 group-open:text-brand-600"
+                  />
                 </summary>
                 <p className="mt-3 text-sm leading-7 text-slate-600">{item.answer}</p>
               </details>

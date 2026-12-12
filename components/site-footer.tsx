@@ -4,7 +4,7 @@ import { navLinks, site } from '../lib/content';
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-slate-200 bg-white text-slate-700">
+    <footer className="border-t border-slate-200 bg-white pb-20 text-slate-700 lg:pb-0">
       <div className="section-shell grid gap-10 py-14 md:grid-cols-3">
         <div>
           <p className="font-display text-xl font-semibold text-slate-950">{site.name}</p>
