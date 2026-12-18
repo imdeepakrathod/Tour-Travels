@@ -1,5 +1,5 @@
 import { AnimatedReveal } from '../../components/animated-reveal';
-import { FleetCard } from '../../components/fleet-card';
+import { FleetGrid } from '../../components/fleet-grid';
 import { PageHero } from '../../components/page-hero';
 import { SectionHeading } from '../../components/section-heading';
 import { fleet, fleetRateNote } from '../../lib/content';
@@ -25,13 +25,7 @@ export default function FleetPage() {
             description={fleetRateNote}
           />
         </AnimatedReveal>
-        <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {fleet.map((vehicle) => (
-            <AnimatedReveal key={vehicle.name}>
-              <FleetCard vehicle={vehicle} />
-            </AnimatedReveal>
-          ))}
-        </div>
+        <FleetGrid vehicles={fleet} />
       </section>
     </main>
   );
