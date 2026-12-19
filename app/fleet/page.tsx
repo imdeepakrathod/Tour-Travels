@@ -1,11 +1,17 @@
+import type { Metadata } from 'next';
 import { AnimatedReveal } from '../../components/animated-reveal';
 import { FleetGrid } from '../../components/fleet-grid';
 import { PageHero } from '../../components/page-hero';
 import { SectionHeading } from '../../components/section-heading';
 import { fleet, fleetRateNote } from '../../lib/content';
 
-export const metadata = {
-  title: 'Fleet'
+export const metadata: Metadata = {
+  title: 'Fleet',
+  description:
+    'Compare AC hatchbacks, sedans, and 6–7 seater MPVs including Wagon R, Swift Dzire, Honda Amaze, Hyundai Aura, Ertiga, and Innova Crysta & Hycross.',
+  alternates: {
+    canonical: '/fleet'
+  }
 };
 
 export default function FleetPage() {

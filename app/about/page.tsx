@@ -1,11 +1,17 @@
+import type { Metadata } from 'next';
 import { CheckCircle2 } from 'lucide-react';
 import { AnimatedReveal } from '../../components/animated-reveal';
 import { PageHero } from '../../components/page-hero';
 import { SectionHeading } from '../../components/section-heading';
 import { benefits, site } from '../../lib/content';
 
-export const metadata = {
-  title: 'About'
+export const metadata: Metadata = {
+  title: 'About',
+  description:
+    'Learn about Av Drive Travels India Limited in Indore, MP — chauffeur-driven cabs, airport pickups, outstation travel, and curated tours across India.',
+  alternates: {
+    canonical: '/about'
+  }
 };
 
 export default function AboutPage() {
