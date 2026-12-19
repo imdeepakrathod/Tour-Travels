@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { Clock3, MapPin, MessageSquare, PhoneCall } from 'lucide-react';
 import { AnimatedReveal } from '../../components/animated-reveal';
 import { LeadForm } from '../../components/lead-form';
@@ -5,8 +6,13 @@ import { PageHero } from '../../components/page-hero';
 import { SectionHeading } from '../../components/section-heading';
 import { site } from '../../lib/content';
 
-export const metadata = {
-  title: 'Contact'
+export const metadata: Metadata = {
+  title: 'Contact',
+  description:
+    'Book a cab or request an instant WhatsApp quote 24/7 from Av Drive Travels India Limited in Indore, MP.',
+  alternates: {
+    canonical: '/contact'
+  }
 };
 
 export default function ContactPage() {

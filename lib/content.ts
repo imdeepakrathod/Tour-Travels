@@ -5,6 +5,7 @@ export type FleetCategory = 'Hatchback' | 'Sedan' | 'MPV';
 export const site = {
   name: 'Av Drive Travels India Limited',
   tagline: 'Tour, Taxi & Travel Services · Indore, MP',
+  url: 'https://av-drivetravels.netlify.app',
   phone: '+91 94072 61018',
   whatsapp: '919407261018',
   address: 'Indore, MP',
@@ -12,6 +13,11 @@ export const site = {
   description:
     'Chauffeur-driven cabs, airport transfers, outstation rides, and custom tour packages from Indore across India — reliable, comfortable, and available 24/7.'
 };
+
+export function getSiteUrl() {
+  const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim() || site.url;
+  return raw.replace(/\/+$/, '');
+}
 
 export const fleetRateNote =
   'Base outstation per-km rates shown. Minimum daily km, driver allowance, toll, parking, and state taxes apply as per route.';

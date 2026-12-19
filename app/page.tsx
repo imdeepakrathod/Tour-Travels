@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
   ArrowRight,
@@ -38,6 +39,12 @@ const serviceIcons: Record<ServiceIconKey, LucideIcon> = {
   compass: Compass,
   briefcase: Briefcase,
   heart: HeartHandshake
+};
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: '/'
+  }
 };
 
 export default function HomePage() {

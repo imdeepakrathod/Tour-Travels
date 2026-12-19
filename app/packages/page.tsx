@@ -1,11 +1,17 @@
+import type { Metadata } from 'next';
 import { AnimatedReveal } from '../../components/animated-reveal';
 import { PackageCard } from '../../components/package-card';
 import { PageHero } from '../../components/page-hero';
 import { SectionHeading } from '../../components/section-heading';
 import { packages } from '../../lib/content';
 
-export const metadata = {
-  title: 'Packages'
+export const metadata: Metadata = {
+  title: 'Packages',
+  description:
+    'Explore custom tour packages from Indore including weekend hill & heritage escapes, Ujjain–Omkareshwar pilgrimage circuits, Golden Triangle tours, and corporate travel.',
+  alternates: {
+    canonical: '/packages'
+  }
 };
 
 export default function PackagesPage() {
